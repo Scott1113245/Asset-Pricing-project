@@ -13,7 +13,7 @@ import tempfile
 from datetime import datetime
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGETS = 'all prepare baseline sparsity interactions model_comparison cases robustness high_dimensional appendix test'.split()
+TARGETS = 'all prepare baseline sparsity interactions predictions model_comparison cases robustness high_dimensional appendix test'.split()
 
 
 def digest(path):

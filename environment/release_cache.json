@@ -1747,6 +1747,8 @@
  "data/cache/reference/years/2015.rds": "f00b38e17f58eb2a0fe520f1742b67955322db671eeaf5a863f5775d274261c4",
  "data/cache/reference/years/2016.rds": "238e90541afd9ed3648bc1d262aa7307dc4829db3e07d116060bc17190d0ab3c",
  "results/tables/TableI.csv": "e6736c8781e223dc5954061b3c048512212284501dd4954168272cc3d5f41553",
+ "results/tables/prediction_benchmarks.csv": "38462b7327a4b8035a485fcd98b1d8fdf7fcc08f179aa039860d8f0c2a170c73",
+ "results/tables/prediction_monthly.csv": "74e76a3e86f8cb5375836cf5c9af2768f3c57f3b78e82180cecf826ea061405d",
  "results/tables/public_high_validation.csv": "1e7fca9e51d3b7c8e0b6a43a4cccf549f71bcdc68d694512c2f3cd69bd40c872",
  "results/tables/public_nodes_validation.csv": "2afa87768b0214406723f0980df2df6f4a5551646f78fac957faf00fcd6e25c4"
 }
