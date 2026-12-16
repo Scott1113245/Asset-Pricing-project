@@ -2950,8 +2950,35 @@
   ],
   "products": []
  },
+ "predictions": {
+  "needs": [
+   "stock_panel"
+  ],
+  "commands": [
+   [
+    "python",
+    "src/diagnostics/compile.py"
+   ],
+   [
+    "python",
+    "src/diagnostics/prediction.py",
+    "--sample",
+    "full"
+   ],
+   [
+    "python",
+    "src/diagnostics/ml_evaluate.py",
+    "--benchmarks"
+   ]
+  ],
+  "products": [
+   "results/tables/prediction_benchmarks.csv",
+   "results/tables/prediction_monthly.csv"
+  ]
+ },
  "model_comparison": {
   "needs": [
+   "predictions",
    "empirical"
   ],
   "commands": [
@@ -3258,6 +3285,7 @@
  },
  "high_dimensional": {
   "needs": [
+   "predictions",
    "variance_pools",
    "pool_Quintile",
    "pool_Decile",

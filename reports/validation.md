@@ -1,6 +1,22 @@
 # 重构与数值验收
 
-验收日期为 2026-12-10，平台为 Linux x86-64。正式目录的全流程实际执行了各研究主题的制表、制图、数值测试与建索引。97 个阶段使用逐文件校验通过的缓存，另有 10 个阶段执行完成，计数包含汇集依赖的步骤。[完整阶段状态](../runs/20261210-162816-9x1pd6c_/stages.tsv) · [最终测试输出](../runs/20261210-162856-90vl_4o8/test.log)
+## 2026-12-16 增量验收
+
+本轮沿用原目录和计算口径。三份作者 ZIP 的 SHA-256 与原项目相同。从逐股月度缓存重建第 16 组后，AP10、AP40、TS32、TS64 的样本外月度 SR 依次为 0.646327、0.690008、0.506873、0.527756。Table III 的 102 个出版值已和 PDF 的第 44 页逐格核对。
+
+| 核验 | 结果 |
+|---|---|
+| [预测月收益](../results/tables/prediction_monthly.csv) | 1994 年 1 月至 2016 年 12 月共 276 个月。512 条主比较及分组对照均重算 SR。另用作者 Data.zip 按因子名称重算 FF5 截距 t |
+| [Figure 9](../results/figures/Figure9.csv) 和 [Figure 15](../results/figures/Figure15.csv) | 两个面板 × 六种策略 × 36 组，共 432 行。十特征图为八种策略 × 46 个 K，共 368 行。两张图均从主表与同一份预测表生成 |
+| [规模筛选](../results/tables/diagnostics/size_results.csv) | 60 个估计结果，原仓库两种规则下的八个模型均通过复核。筛后四种组合的 16 个回归与 R 的 t 值差异均小于 10⁻¹² |
+| [估权历史](../results/tables/diagnostics/ap_window.csv) 与 [滚动估权](../results/tables/diagnostics/rolling_groups.csv) | 从月收益回算 144 个窗口结果和 216 组静态、滚动比较 |
+| [自动化测试](../tests/test_diagnostics.py) | Windows x64 下增量测试 6 项、出版口径测试 3 项通过。其中一项五因子检验依赖本地 Data.zip，其余可在公开检出目录运行 |
+
+运行命令与复算约束见[复算说明](diagnostic_methods.md)。本次没有在 Linux 空目录执行完整的 R 高维与三折工作流。下列 12 月 10 日的测试记录、结果哈希和缓存清单对应首版，Figure 9、Figure 15 和索引已在本轮更新。
+
+## 首版验收
+
+验收日期为 2026-12-10，平台为 Linux x86-64。正式目录的全流程实际执行了各研究主题的制表、制图、数值测试与建索引。97 个阶段使用逐文件校验通过的缓存，另有 10 个阶段执行完成，计数包含汇集依赖的步骤。完整阶段状态（首版本地 `runs/20261210-162816-9x1pd6c_/stages.tsv`） · 最终测试输出（首版本地 `runs/20261210-162856-90vl_4o8/test.log`）
 
 | 检查 | 实际范围与结果 |
 |---|---|
@@ -17,6 +33,6 @@
 
 统一入口的九个数据准备及研究主题命令另行逐一执行，全部返回 0。[各命令执行记录](entrypoint_checks.csv)
 
-[图表逐文件哈希](result_integrity.csv) · [恢复测试记录](recovery_test.txt) · [历史原 R 最优解核对](../data/cache/reference/original_R_winner_checks.csv) · [历史构树失败日志](../archive/logs/cross_sections/portfolios_final.log)
+[图表逐文件哈希](result_integrity.csv) · [恢复测试记录](recovery_test.txt) · 历史原 R 最优解核对（首版本地 `data/cache/reference/original_R_winner_checks.csv`） · 历史构树失败日志（首版本地 `archive/logs/cross_sections/portfolios_final.log`）
 
 本次从空目录验收到月度面板和代表性构树，模型层使用原 R 单点检查、留存的全网格与权重，以及重新计算的样本外统计量。昂贵的 36 组完整估计、三折与十特征路径沿用历史计算。以上结果支持当前环境的缓存全流程，不构成在任意机器从空目录重做全部估计的实测记录。

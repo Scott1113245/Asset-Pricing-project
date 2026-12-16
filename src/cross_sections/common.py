@@ -1,11 +1,4 @@
-from panel import *
-from pathlib import Path
-import os
-os.environ.setdefault('MPLCONFIGDIR',str(CACHE/'mpl'))
-import matplotlib
-matplotlib.use('Agg')
-import matplotlib.pyplot as plt
-plt.rcParams.update({'pdf.fonttype':42,'font.size':9,'axes.spines.top':False,'axes.spines.right':False})
+from plotting import *
 with ZipFile(ROOT/'original/demo/Data.zip') as z:
     factors=pd.read_csv(z.open('factor/tradable_factors.csv')).set_index('Date')
 assert list(factors.index)==DATES
@@ -31,10 +24,6 @@ def metrics(y,x,group):
             intercepts,_=ols(x,f)
             out['r2_'+key]=100*(1-n/(n-p)*sum(intercepts**2)/sum(x.mean(axis=0)**2))
     return out
-def export(fig,name,frame):
-    fig.savefig(FIG/f'{name}.png',dpi=300,bbox_inches='tight')
-    frame.to_csv(FIG/f'{name}.csv',index=False)
-    plt.close(fig);print(name,len(frame),flush=True)
 def regression_grid(x,train,valid,final):
     # On a fixed support the unpenalized-in-L1 solution is closed form.
     def solution(rows):

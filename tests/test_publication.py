@@ -19,11 +19,19 @@ class PublicationChecks(unittest.TestCase):
 
     def test_comparison_curves(self):
         folder = ROOT/'results/figures'
-        for figure, expected in [('Figure9', {'AP40', 'V40'}),
+        prediction = {'RF-LS', 'RF-MV', 'DL-LS', 'DL-MV'}
+        for figure, expected in [('Figure9', {'AP10', 'V10'}),
                                  ('Figure15', {'public10', 'tree40', 'vtree10', 'vtree40'})]:
             rows = pd.read_csv(folder/f'{figure}.csv')
+            self.assertEqual(len(rows), 432 if figure=='Figure9' else 368)
+            key = 'id' if figure=='Figure9' else 'k'
+            domain = set(range(1,37) if key=='id' else range(5,51))
+            self.assertFalse(rows.duplicated(['panel','model',key]).any())
+            self.assertTrue(rows.value.notna().all())
             for _, panel in rows.groupby('panel'):
-                self.assertEqual(set(panel.model), expected)
+                self.assertEqual(set(panel.model), expected | prediction)
+                for _, group in panel.groupby('model'):
+                    self.assertEqual(set(group[key]), domain)
         self.assertEqual(len(list(folder.glob('*.png'))), 18)
         self.assertFalse(list(folder.glob('*.pdf')))
 

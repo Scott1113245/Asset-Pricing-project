@@ -1,20 +1,5 @@
 from common import *
-def model_lines(name,panels,order,xcol='id'):
-    fig,axes=plt.subplots(len(panels),1,figsize=(11,3.4*len(panels)),squeeze=False,layout='constrained')
-    data=[]
-    for j,(df,metric,models,title) in enumerate(panels):
-        ax=axes[j,0]
-        for k,model in enumerate(models):
-            frame=df[df.model.eq(model)].set_index(xcol).reindex(order)
-            legend={'public10':'AP Trees (10)','tree40':'AP Trees (40)','vtree10':'V Trees (10)',
-                    'vtree40':'V Trees (40)','DS6':'Double sorts (2×3)','DS25':'Double sorts (5×5)'}
-            ax.plot(np.arange(len(order)),frame[metric],label=legend.get(model,model),lw=1.35,marker=['o','s','^','x','+','v','d','*'][k%8],ms=3.3)
-            data.append(pd.DataFrame({'panel':chr(65+j),'model':model,xcol:order,'axis_order':np.arange(len(order))+1,'metric':metric,'value':frame[metric].values}))
-        take=np.arange(0,len(order),1 if xcol=='id' else 5)
-        ax.set_xticks(take,np.asarray(order)[take],fontsize=7);ax.set(xlabel='Cross-section ID' if xcol=='id' else 'Number of selected assets',ylabel=title)
-        if len(panels)>1:ax.set_title(chr(65+j),loc='left')
-        ax.legend(ncol=min(4,len(models)),fontsize=8);ax.grid(axis='y',alpha=.15)
-    export(fig,name,pd.concat(data,ignore_index=True))
+from comparisons import figure9, figure15
 def all_groups(file):
     return pd.concat([pd.read_csv(CACHE/f'g{i:02}'/file).assign(id=i) for i in range(1,37)],ignore_index=True)
 def cross_sections(topic):
@@ -41,7 +26,7 @@ def cross_sections(topic):
     if topic == 'interactions':
         model_lines('Figure8',[(m,'sr',['AP10','AP40','No interaction 10','No interaction 40'],'Monthly SR')],ap10)
     if topic == 'model_comparison':
-        model_lines('Figure9',[(m,'sr',['AP40','V40'],'Monthly SR'),(m,'t_FF5',['AP40','V40'],'FF5 alpha t')],ap40)
+        figure9(m)
     if topic == 'appendix':
         model_lines('FigureC2',[(m,'t_XSF',trid,'XSF alpha t'),(m,'t_FF11',trid,'FF11 alpha t'),(m,'r2_XSF',trid,'Adjusted XSF XS-R² (%)')],ap40)
         model_lines('FigureC4',[(m,'t_FF5',ten,'FF5 alpha t')],ap10)
@@ -75,7 +60,7 @@ def high_dimensional():
             hs.append(dict(model=name,k=k,candidates=x.shape[1],sr=sr(r),t_FF11=alpha/e,lambda0=m0,lambda2=ridge))
     h=pd.DataFrame(hs);h.to_csv(TAB/'ten_feature_grid.csv',index=False)
     model_lines('Figure14',[(h,'sr',labels[:6],'Monthly SR')],range(5,51),'k')
-    model_lines('Figure15',[(h,'sr',[labels[j] for j in [0,1,6,7]],'Monthly SR')],range(5,51),'k')
+    figure15(h)
     model_lines('FigureC5',[(h,'t_FF11',labels[:6],'FF11 alpha t')],range(5,51),'k')
 
 def size_table():
