@@ -4,6 +4,8 @@
 
 **阅读结果**请从[中文实证复刻报告](reports/replication_report.md)开始。[结果总索引](results/result_index.csv)每行对应一个论文目标，记录实验主题、原文位置、作者包版本、数据来源、样本、参数、代码、产物及核验程度。[面板对照表](results/tables/panel_index.csv)给出各面板的实测摘要与出版对照依据。四张论文表的原值、复算值和误差保存在表格 CSV 中，18 张图各有 PNG 和同名作图数据。 [补充复算与差异](reports/replication_checks.md)按研究问题列明已经完成的实验和仍未解决的差异。[复算说明](reports/diagnostic_methods.md)提供数据列、运行方法和适用范围。
 
+**中国市场拓展**　[沪深 A 股样本外检验](extensions/china/README.md)覆盖 2000–2025 年，比较 AP Trees 和三重排序，并检验剔除小市值股票对相对表现的影响。[研究报告](extensions/china/reports/china_extension.md)与[结果表](extensions/china/results/tables/)可直接查阅。
+
 ## 直接查阅与核对
 
 Figure 9 和 Figure 15 已补入随机森林（RF）及三隐层神经网络（DL）的多空与均值方差策略。预测为本组按论文描述重新训练的结果。作者逐股预测和当时的训练配置仍不可得。
